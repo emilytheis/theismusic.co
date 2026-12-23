@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theis</title>
+<meta name="description" content="Theis is the indie pop project of Chicago songwriter Emily Theis. New single “Sadie” out now.">
+<meta property="og:title" content="Theis">
+<meta property="og:description" content="Indie pop from Chicago. New single “Sadie” out now.">
+<meta property="og:image" content="https://theismusic.co/images/theis-1.jpg">
+<meta property="og:url" content="https://theismusic.co/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url("fonts/big-shoulders.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Newsreader"; src: url("fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+
+  :root {
+    --sky: #E4E6E0;      /* overcast sky */
+    --leaf: #E9DCC2;     /* pale fallen leaf */
+    --moss: #4C5843;     /* the trees */
+    --ochre: #A9772F;    /* leaf litter */
+    --ink: #000;         /* the turtleneck */
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --body: "Newsreader", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font-family: var(--body); font-size: 1.1875rem; line-height: 1.6; font-optical-sizing: auto; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { color: var(--moss); }
+  a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+
+  /* Hero: the name, enormous, on a moss-green block */
+  .hero { background: var(--moss); color: var(--sky); }
+  .hero-text { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3.5rem); }
+  .wordmark { font-family: var(--display); font-weight: 800; font-size: clamp(9rem, 40vw, 38rem); line-height: 0.78; letter-spacing: -0.01em; margin: 0 0 0 -0.04em; color: var(--leaf); }
+  .release { margin: 2rem 0 0; max-width: 30rem; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.45; }
+  .listen { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .listen a { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.02em; text-decoration: none; padding: 0.35rem 0.9rem 0.45rem; border: 1.5px solid var(--leaf); border-radius: 999px; color: var(--leaf); }
+  .listen a:hover { background: var(--leaf); color: var(--moss); }
+  .hero a:focus-visible, footer a:focus-visible { outline-color: var(--leaf); }
+
+  section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.9; margin: 0 0 2rem; }
+
+  /* About: warm leaf-colored band */
+  .about { background: var(--leaf); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .about-photo { margin: 0; }
+  .about-photo figcaption { margin-top: 0.6rem; font-size: 0.95rem; font-style: italic; color: var(--moss); }
+  .about-grid img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; width: 100%; }
+  .about p { max-width: 34rem; margin: 0 0 1.1em; }
+  .about p:last-child { margin-bottom: 0; }
+
+  /* Past shows */
+  .shows-empty { margin: 0; padding: 1.25rem 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); color: var(--moss); font-style: italic; max-width: none; }
+  .past-heading { margin-top: clamp(4rem, 8vw, 6rem); }
+  .shows-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .shows-list li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 15rem); gap: 0.5rem 2rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+  .show-date { font-family: var(--display); font-weight: 600; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .show-bill { display: flex; flex-direction: column; }
+  .show-lineup { font-size: 1.2rem; line-height: 1.4; }
+  .show-event { color: var(--moss); font-style: italic; font-size: 1.05rem; }
+  .show-venue { font-size: 1.05rem; line-height: 1.4; text-align: right; }
+  .show-city { display: block; color: var(--moss); }
+
+  footer { background: var(--moss); color: var(--sky); padding-block: 3rem; }
+  .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: baseline; }
+  .footer-name { font-family: var(--display); font-weight: 800; font-size: 2.5rem; line-height: 1; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  footer a:hover { color: var(--leaf); }
+
+  /* Entrance: the name rises once, nothing else moves */
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark { animation: rise 1.1s cubic-bezier(.2,.7,.1,1) both; }
+    @keyframes rise { from { transform: translateY(0.25em); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+
+  @media (max-width: 760px) {
+    .hero-text { padding: 2.5rem 1.25rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-grid img { max-width: 24rem; }
+    .shows-list li { grid-template-columns: 1fr; gap: 0.15rem; }
+    .show-venue { text-align: left; color: var(--moss); }
+    .show-city { display: inline; }
+    .show-city::before { content: ", "; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1 class="wordmark">Theis</h1>
+    <p class="release">Chicago indie pop for fans of big feelings and singing along.</p>
+    <ul class="listen" aria-label="Listen to Theis">
+      <li><a href="https://open.spotify.com/artist/1zEABYYe4zKiVsiHJzC8zw">Spotify</a></li>
+      <li><a href="https://music.apple.com/us/artist/theis/432861685">Apple Music</a></li>
+      <li><a href="https://tidal.com/artist/3956715">Tidal</a></li>
+      <li><a href="https://theismusic.bandcamp.com/">Bandcamp</a></li>
+      <li><a href="https://www.youtube.com/@Theis-music">YouTube</a></li>
+      <li><a href="https://www.instagram.com/theismusic/">Instagram</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="about" aria-labelledby="about-heading">
+    <div class="wrap about-grid">
+      <figure class="about-photo">
+        <img src="images/theis-1.jpg" width="708" height="1062" loading="lazy" alt="Emily Theis looking off to the side, tucking her hair behind her ear">
+        <figcaption>Photo by <a href="https://www.instagram.com/elainanatario/">Elaina Natario</a></figcaption>
+      </figure>
+      <div>
+        <h2 id="about-heading">About</h2>
+        <p>Theis is the indie pop project of Chicago-based songwriter and multi-instrumentalist Emily Theis. Her writing lives in contrasts: confidence and doubt, frustration and joy, love and heartbreak, sadness and humor. The arrangements follow suit, with Emily on piano one moment and overdriven guitar the next.</p>
+        <p>Her debut EP, <em>Casual</em>, was released in 2019. She regularly collaborates with longtime friend and producer <a href="https://www.joshfrigo.com">Josh Frigo</a>. From 2019 to 2020 she also played in the <a href="https://www.alexfammusic.com">Alex Fam</a> collective. Her new single, “Sadie,” is from a forthcoming album about friendship and identity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shows" aria-labelledby="upcoming-heading">
+    <div class="wrap">
+      <h2 id="upcoming-heading">Upcoming shows</h2>
+      <!-- To add a show: replace the paragraph below with a <ul class="shows-list"> like the one under Past shows -->
+      <p class="shows-empty">No shows on the calendar right now. <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3QE68kB0Gtzk7lVSeqKi8qD1LOXNm7De04wy-cPAuMgDGwA/viewform">Join my email list</a> or follow along on <a href="https://www.instagram.com/theismusic/">Instagram</a> for new dates.</p>
+
+      <h2 id="shows-heading" class="past-heading">Past shows</h2>
+      <!-- To add a show: copy an <li> to the top of the list -->
+      <ul class="shows-list">
+        <li><span class="show-date">November 6, 2026</span><span class="show-bill"><span class="show-lineup">Theis with Rachel Frazier and Ben Eskin</span><span class="show-event">Sadie release show</span></span><span class="show-venue">House show, Andersonville<span class="show-city">Chicago, IL</span></span></li>
+        <li><span class="show-date">August 2, 2025</span><span class="show-bill"><span class="show-lineup">Theis with Alex Fam and Brother Gareth</span><span class="show-event">14 Days</span></span><span class="show-venue">House show, Andersonville<span class="show-city">Chicago, IL</span></span></li>
+        <li><span class="show-date">October 31, 2020</span><span class="show-bill"><span class="show-lineup">Alex Fam’s 3rd Annual Halloween Musical Adventure Show</span></span><span class="show-venue">Online</span></li>
+        <li><span class="show-date">July 29, 2019</span><span class="show-bill"><span class="show-lineup">Songwriter round-up: Katie Dobbins, Theis, Emily &amp; Jake, Rachel Marie</span></span><span class="show-venue">The Burren Backroom Series<span class="show-city">Somerville, MA</span></span></li>
+        <li><span class="show-date">March 23, 2019</span><span class="show-bill"><span class="show-lineup">Field Day, Old Fox, Theis</span><span class="show-event">EP release show</span></span><span class="show-venue">Lizard Lounge<span class="show-city">Cambridge, MA</span></span></li>
+        <li><span class="show-date">December 2, 2018</span><span class="show-bill"><span class="show-lineup">Banded Starling, The Group Activity, Theis</span></span><span class="show-venue">The Burren Backroom Series<span class="show-city">Somerville, MA</span></span></li>
+        <li><span class="show-date">August 15, 2018</span><span class="show-bill"><span class="show-lineup">Dav Blues, Theis, Tyler Dane</span></span><span class="show-venue">The Middle East<span class="show-city">Cambridge, MA</span></span></li>
+        <li><span class="show-date">May 13, 2018</span><span class="show-bill"><span class="show-lineup">Theis</span><span class="show-event">Somerville PorchFest</span></span><span class="show-venue">Broadway<span class="show-city">Somerville, MA</span></span></li>
+        <li><span class="show-date">April 17, 2018</span><span class="show-bill"><span class="show-lineup">Theis</span><span class="show-event">Bebop Songwriter Series</span></span><span class="show-venue">The Bebop<span class="show-city">Boston, MA</span></span></li>
+        <li><span class="show-date">February 3, 2018</span><span class="show-bill"><span class="show-lineup">MotherPluckers, Theis, Stephen Conley</span></span><span class="show-venue">The Rising<span class="show-city">Cambridge, MA</span></span></li>
+        <li><span class="show-date">October 26, 2017</span><span class="show-bill"><span class="show-lineup">Theis</span><span class="show-event">Live at Hale</span></span><span class="show-venue">Hale Reservation<span class="show-city">Westwood, MA</span></span></li>
+        <li><span class="show-date">September 17, 2017</span><span class="show-bill"><span class="show-lineup">Linda Gorman, Theis, Max Rose</span></span><span class="show-venue">The Burren Backroom Series<span class="show-city">Somerville, MA</span></span></li>
+        <li><span class="show-date">September 1, 2017</span><span class="show-bill"><span class="show-lineup">MotherPluckers, Theis</span></span><span class="show-venue">Sally O’Brien’s<span class="show-city">Somerville, MA</span></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <span class="footer-name">Theis</span>
+    <ul>
+      <li><a href="https://www.instagram.com/theismusic/">Instagram</a></li>
+      <li><a href="https://theismusic.bandcamp.com/">Bandcamp</a></li>
+      <li><a href="mailto:hellotheismusic@gmail.com">hellotheismusic@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
